@@ -4,6 +4,7 @@ import Login from "./Login";
 import AdminDashboard from "./pages/AdminDashboard";
 import ModeratorDashboard from "./pages/ModeratorDashboard";
 import UserDashboard from "./pages/UserDashboard";
+import ThemeToggle from "./components/ThemeToggle";
 
 // ✅ ProtectedRoute Component
 function ProtectedRoute({ children, allowedRoles }) {
@@ -34,6 +35,7 @@ function ProtectedRoute({ children, allowedRoles }) {
 function App() {
   return (
     <Router>
+      <ThemeToggle />
       <Routes>
         {/* Login Page */}
         <Route path="/" element={<Login />} />

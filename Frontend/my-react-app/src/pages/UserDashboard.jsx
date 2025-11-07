@@ -7,7 +7,7 @@ export default function UserDashboard() {
   const [me, setMe] = useState(null);
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState({ fullName: "", email: "", department: "" });
-  const API = "http://localhost:3000";
+  const API = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
   useEffect(() => {
     const token = localStorage.getItem("token");

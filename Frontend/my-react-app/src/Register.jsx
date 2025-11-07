@@ -4,6 +4,7 @@ import "./Login.css";
 
 export default function Register() {
   const navigate = useNavigate();
+  const API = import.meta.env.VITE_API_URL || "http://localhost:3000";
   const [form, setForm] = useState({
     username: "",
     password: "",
@@ -34,7 +35,7 @@ export default function Register() {
 
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:3000/register", {
+      const res = await fetch(`${API}/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

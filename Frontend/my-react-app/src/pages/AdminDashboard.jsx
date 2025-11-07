@@ -17,7 +17,7 @@ function AdminDashboard() {
   const [dragIndex, setDragIndex] = useState(null);
   const [overIndex, setOverIndex] = useState(null);
   const [q, setQ] = useState("");
-  const API = "http://localhost:3000";
+  const API = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
   const token = localStorage.getItem("token");
   const authHeaders = token ? { Authorization: `Bearer ${token}`, "Content-Type": "application/json" } : {};

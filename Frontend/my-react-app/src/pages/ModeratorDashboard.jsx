@@ -8,7 +8,7 @@ export default function ModeratorDashboard() {
   const [dragIndex, setDragIndex] = useState(null);
   const [overIndex, setOverIndex] = useState(null);
   const [query, setQuery] = useState("");
-  const API = "http://localhost:3000";
+  const API = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
   const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
   const headers = token ? { Authorization: `Bearer ${token}` } : {};

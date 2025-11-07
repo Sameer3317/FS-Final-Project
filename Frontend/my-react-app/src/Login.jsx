@@ -10,6 +10,7 @@ function Login() {
   const [loading, setLoading] = useState(false);
   const [loginType, setLoginType] = useState("");
   const navigate = useNavigate();
+  const API = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
   const presets = {
     Admin: { username: "adminUser", password: "admin123" },
@@ -41,7 +42,7 @@ function Login() {
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:3000/login", {
+      const response = await fetch(`${API}/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password }),

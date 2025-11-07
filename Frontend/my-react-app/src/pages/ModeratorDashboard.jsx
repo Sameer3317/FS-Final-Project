@@ -42,9 +42,17 @@ export default function ModeratorDashboard() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Filter users for search
+  const filtered = (users || []).filter(u => {
+    const s = (query || "").toLowerCase();
+    if (!s) return true;
+    const hay = [u.username, u.fullName, u.email, u.department, u.uid].map(v => (v||"").toLowerCase());
+    return hay.some(h => h.includes(s));
+  });
+
   return (
     <div className="page">
-      <div className="card card--glass animate-in" style={{ padding: 24, marginBottom: 16 }}>
+      <div className="card card--glass dashboard-card animate-in" style={{ padding: 24, marginBottom: 16 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
           <BackButton />
           <h2 className="section-title">Moderator Dashboard</h2>
@@ -53,7 +61,7 @@ export default function ModeratorDashboard() {
         {error && <p style={{ margin: 0, color: "#dc2626" }}>{error}</p>}
       </div>
 
-      <div className="card card--glass animate-in" style={{ padding: 24 }}>
+<div className="card card--glass dashboard-card animate-in" style={{ padding: 24 }}>
         <div className="toolbar">
           <h3 className="section-title">All Users</h3>
           <input className="input" placeholder="Search users..." value={query || ''} onChange={(e)=>setQuery(e.target.value)} />
@@ -71,23 +79,8 @@ export default function ModeratorDashboard() {
               </tr>
             </thead>
             <tbody>
-              {(users || [])
-                .filter(u => {
-                  const s = (query || "").toLowerCase();
-                  if (!s) return true;
-                  const hay = [u.username, u.fullName, u.email, u.department, u.uid].map(v => (v||"").toLowerCase());
-                  return hay.some(h => h.includes(s));
-                })
-                .map((u, idx) => (
-                <tr
-                  key={u.id}
-                  draggable
-                  onDragStart={() => setDragIndex(idx)}
-                  onDragOver={(e) => { e.preventDefault(); if (overIndex !== idx) setOverIndex(idx); }}
-                  onDrop={(e) => { e.preventDefault(); if (dragIndex === null || dragIndex === idx) return; const arr = [...users]; const [m] = arr.splice(dragIndex, 1); arr.splice(idx, 0, m); setUsers(arr); setDragIndex(null); setOverIndex(null); }}
-                  onDragEnd={() => { setDragIndex(null); setOverIndex(null); }}
-                  className={`draggable-row${dragIndex===idx ? ' dragging' : ''}${overIndex===idx ? ' drag-over' : ''}`}
-                >
+              {filtered.map((u) => (
+                <tr key={u.id}>
                   <td>{u.username}</td>
                   <td>{u.fullName}</td>
                   <td>{u.email}</td>
@@ -96,7 +89,7 @@ export default function ModeratorDashboard() {
                   <td>{u.uid}</td>
                 </tr>
               ))}
-              {users.length === 0 && (
+              {filtered.length === 0 && (
                 <tr>
                   <td colSpan="6" style={{ padding: 8, color: "var(--muted)" }}>No users found.</td>
                 </tr>

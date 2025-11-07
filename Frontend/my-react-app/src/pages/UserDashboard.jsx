@@ -67,7 +67,7 @@ export default function UserDashboard() {
 
   return (
     <div className="page">
-      <div className="card animate-in" style={{ padding: 24, marginBottom: 16 }}>
+<div className="card dashboard-card animate-in" style={{ padding: 24, marginBottom: 16 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
           <BackButton />
           <h2 style={{ margin: 0 }}>User Dashboard</h2>
@@ -77,7 +77,7 @@ export default function UserDashboard() {
       </div>
 
       {me && (
-        <div className="card animate-in" style={{ padding: 24 }}>
+<div className="card dashboard-card animate-in" style={{ padding: 24 }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 8 }}>
             <h3 style={{ marginTop: 0, marginBottom: 0 }}>My Profile</h3>
             {!editing ? (

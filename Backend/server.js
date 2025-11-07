@@ -79,7 +79,7 @@ function authorizeRoles(...roles) {
 // --- Register Route ---
 app.post("/register", async (req, res) => {
   try {
-    const { username, password, role = "User" } = req.body;
+    const { username, password, role = "User", fullName, email, department, phone, uid } = req.body;
     if (!username || !password) {
       return res.status(400).json({ message: "username and password are required" });
     }
@@ -88,8 +88,9 @@ app.post("/register", async (req, res) => {
     }
     const exists = await User.findOne({ username });
     if (exists) return res.status(409).json({ message: "Username already exists" });
-    await User.create({ username, password, role });
-    return res.status(201).json({ message: "User registered" });
+    const genUid = () => "23BAI7" + Math.floor(10000 + Math.random() * 90000);
+    const created = await User.create({ username, password, role, fullName, email, department, phone, uid: uid || genUid() });
+    return res.status(201).json({ id: created._id, username: created.username, role: created.role, fullName: created.fullName || "", email: created.email || "", department: created.department || "", uid: created.uid || "" });
   } catch (err) {
     return res.status(500).json({ message: "Server error", error: err.message });
   }

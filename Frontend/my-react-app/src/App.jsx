@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import  jwtDecode  from "jwt-decode"; // ✅ Correct import for jwt-decode v4+
 import Login from "./Login";
+import Register from "./Register";
 import AdminDashboard from "./pages/AdminDashboard";
 import ModeratorDashboard from "./pages/ModeratorDashboard";
 import UserDashboard from "./pages/UserDashboard";
@@ -39,6 +40,8 @@ function App() {
       <Routes>
         {/* Login Page */}
         <Route path="/" element={<Login />} />
+        {/* Register Page */}
+        <Route path="/register" element={<Register />} />
 
         {/* Admin Only */}
         <Route

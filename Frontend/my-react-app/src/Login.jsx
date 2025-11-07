@@ -138,6 +138,9 @@ function Login() {
           {loading ? "Logging in..." : (loginType ? `Logging as ${loginType}` : "Login")}
         </button>
       </form>
+      <div style={{ marginTop: 12, textAlign: "center" }}>
+        <a href="/register" style={{ color: "var(--primary)" }}>Create a new account</a>
+      </div>
     </div>
   );
 }
